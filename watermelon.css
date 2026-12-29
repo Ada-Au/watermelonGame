@@ -140,7 +140,7 @@ body.stage-2 .last-tick-label {
   width: 100%;
   padding-inline: 2px;
   margin-block: 8px;
-  border-bottom: 4px solid red;
+  border-bottom: 4px solid black;
 }
 
 .slot {
@@ -165,8 +165,7 @@ body.stage-2 .last-tick-label {
   transform: translate(-50%, -2px);
   line-height: 1;
   z-index: 1;
-  color: black;
-  -webkit-text-stroke: 0;
+  -webkit-text-stroke: 4px white;
   paint-order: stroke fill;
 }
 
@@ -181,7 +180,7 @@ body.stage-2 .last-tick-label {
   bottom: 0;
   width: 4px;
   height: 50%;
-  background: red;
+  background: black;
 }
 
 .slot::before {
