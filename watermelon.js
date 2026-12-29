@@ -7,8 +7,33 @@ const endSceneEl = document.querySelector(".end-scene");
 
 const MOVE_MS = 400;
 const FEEDBACK_MS = 1000;
-const SPEECH_LANG = "zh-TW";
+const NUMBER_CLIPS = [
+  null,
+  [0.02, 0.34],
+  [0.54, 1.13],
+  [1.13, 1.80],
+  [1.80, 2.56],
+  [2.60, 3.16],
+  [3.18, 3.62],
+  [3.76, 4.22],
+  [4.44, 4.90],
+  [5.04, 5.57],
+  [5.56, 6.04],
+  [6.26, 6.82],
+  [6.84, 7.66],
+  [7.68, 8.43],
+  [8.43, 9.14],
+  [9.13, 9.79],
+  [9.79, 10.36],
+  [10.42, 10.98],
+  [11.02, 11.76],
+  [11.76, 12.60],
+  [12.60, 13.32],
+];
 const items = [];
+const countAudio = new Audio("audio/1-20.mp3");
+const xuanAudio = new Audio("audio/xuan.mp3");
+const geXiguaAudio = new Audio("audio/ge-xigua.mp3");
 let remaining = [];
 let target = 0;
 let locked = true;
@@ -16,6 +41,9 @@ let skipCount = 0;
 let topZ = 10;
 let currentStage = 0;
 let speechToken = 0;
+let activeAudio = null;
+let playTimer = 0;
+let stopActivePlay = null;
 
 for (let i = 0; i < 20; i++) {
   const slot = document.createElement("div");
@@ -49,6 +77,7 @@ placeAll(false);
 requestAnimationFrame(() => placeAll(false));
 window.addEventListener("load", () => placeAll(false));
 window.addEventListener("resize", () => placeAll(false));
+primeSpeech();
 showStageSelect();
 
 stageSelectEl.addEventListener("click", (event) => {
@@ -67,54 +96,126 @@ endSceneEl.querySelector(".pick-stage").addEventListener("click", () => {
 
 completeBtn.addEventListener("click", submitCount);
 
-function chineseVoice() {
-  const voices = window.speechSynthesis?.getVoices?.() || [];
-  return (
-    voices.find((voice) => voice.lang === "zh-TW") ||
-    voices.find((voice) => voice.lang === "zh-HK") ||
-    voices.find((voice) => voice.lang.toLowerCase().startsWith("zh"))
+function stopSpeech() {
+  speechToken += 1;
+  window.clearTimeout(playTimer);
+  playTimer = 0;
+  stopActivePlay?.();
+  stopActivePlay = null;
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+}
+
+function whenReady(audio) {
+  if (audio.readyState >= 1) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => {
+      audio.removeEventListener("loadedmetadata", done);
+      audio.removeEventListener("error", done);
+      resolve();
+    };
+    audio.addEventListener("loadedmetadata", done);
+    audio.addEventListener("error", done);
+    audio.load();
+  });
+}
+
+function playClip(audio, start, end) {
+  return new Promise((resolve) => {
+    const token = speechToken;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(playTimer);
+      playTimer = 0;
+      if (stopActivePlay === finish) stopActivePlay = null;
+      if (activeAudio === audio) activeAudio = null;
+      audio.pause();
+      resolve(token === speechToken);
+    };
+    stopActivePlay = finish;
+
+    whenReady(audio).then(() => {
+      if (token !== speechToken) {
+        finish();
+        return;
+      }
+      activeAudio = audio;
+      const stopAt = Number.isFinite(end) ? end : audio.duration || start + 2;
+      const begin = () => {
+        const tick = () => {
+          if (
+            token !== speechToken ||
+            audio.currentTime >= stopAt ||
+            audio.ended
+          ) {
+            finish();
+            return;
+          }
+          playTimer = window.setTimeout(tick, 30);
+        };
+        audio.play().then(tick).catch(finish);
+      };
+      const onSeeked = () => {
+        audio.removeEventListener("seeked", onSeeked);
+        begin();
+      };
+      if (Math.abs(audio.currentTime - start) < 0.01) {
+        begin();
+        return;
+      }
+      audio.addEventListener("seeked", onSeeked);
+      audio.currentTime = start;
+    });
+  });
+}
+
+async function speakParts(parts, onDone) {
+  stopSpeech();
+  const token = speechToken;
+  for (const part of parts) {
+    if (token !== speechToken) return;
+    const keepGoing = await playClip(part.audio, part.start, part.end);
+    if (!keepGoing) return;
+  }
+  if (token === speechToken) onDone?.();
+}
+
+function speakCount(n, onDone) {
+  const clip = NUMBER_CLIPS[n];
+  if (!clip) {
+    onDone?.();
+    return;
+  }
+  speakParts([{ audio: countAudio, start: clip[0], end: clip[1] }], onDone);
+}
+
+function speakTarget(n, onDone) {
+  const clip = NUMBER_CLIPS[n];
+  if (!clip) {
+    onDone?.();
+    return;
+  }
+  speakParts(
+    [
+      { audio: xuanAudio, start: 0, end: Infinity },
+      { audio: countAudio, start: clip[0], end: clip[1] },
+      { audio: geXiguaAudio, start: 0, end: Infinity },
+    ],
+    onDone
   );
 }
 
-function stopSpeech() {
-  speechToken += 1;
-  window.speechSynthesis?.cancel();
-}
-
-function speak(text, onDone) {
-  const token = ++speechToken;
-  let finished = false;
-  const finish = () => {
-    if (finished || token !== speechToken) return;
-    finished = true;
-    onDone?.();
-  };
-
-  if (!window.speechSynthesis || !text) {
-    finish();
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = SPEECH_LANG;
-  const voice = chineseVoice();
-  if (voice) utterance.voice = voice;
-  utterance.onend = finish;
-  utterance.onerror = finish;
-  window.setTimeout(() => {
-    if (token !== speechToken) return;
-    window.speechSynthesis.speak(utterance);
-  }, 40);
-  window.setTimeout(finish, 800 + text.length * 450);
-}
-
 function primeSpeech() {
-  if (!window.speechSynthesis) return;
-  window.speechSynthesis.getVoices();
-  const warm = new SpeechSynthesisUtterance(" ");
-  warm.volume = 0;
-  window.speechSynthesis.speak(warm);
+  countAudio.preload = "auto";
+  xuanAudio.preload = "auto";
+  geXiguaAudio.preload = "auto";
+  countAudio.load();
+  xuanAudio.load();
+  geXiguaAudio.load();
 }
 
 function shuffle(list) {
@@ -255,10 +356,10 @@ function pick(item) {
     const n = pickedCount();
     if (n === target) {
       locked = true;
-      speak(String(n), checkRound);
+      speakCount(n, checkRound);
       return;
     }
-    speak(String(n));
+    speakCount(n);
   }
   checkRound();
 }
@@ -297,7 +398,7 @@ function beginRound() {
   target = remaining.pop();
   targetEl.textContent = `選${target}個西瓜`;
   setCompleteVisible(currentStage === 2);
-  speak(`選${target}個西瓜`, () => {
+  speakTarget(target, () => {
     locked = false;
   });
 }

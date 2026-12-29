@@ -38,7 +38,7 @@ The number line hides its labels. Pick any number of watermelons, then press **C
 
 ## Speech
 
-Prompts and stage 1 counts use the browser speech synthesizer, preferring a `zh-TW` voice. Allow sound in the browser so the target can be heard before picking starts.
+Prompts and stage 1 counts use the recorded clips in `audio/`. The target is spoken as `選`, then the number from `1-20.mp3`, then `個西瓜`. Allow sound in the browser so the target can be heard before picking starts.
 
 ## Files
 
@@ -49,3 +49,6 @@ Prompts and stage 1 counts use the browser speech synthesizer, preferring a `zh-
 | `watermelon.js` | Stages, picking, counting, and speech |
 | `watermelon.png` | Watermelon sprite |
 | `BG.jpg` | Background |
+| `audio/1-20.mp3` | Spoken numbers 1 to 20 |
+| `audio/xuan.mp3` | Spoken `選` |
+| `audio/ge-xigua.mp3` | Spoken `個西瓜` |
