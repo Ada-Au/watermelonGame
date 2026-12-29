@@ -12,7 +12,7 @@ python3 -m http.server 8080
 
 Then visit `http://localhost:8080/watermelon.html`.
 
-Place `watermelon.png` and `BG.jpg` next to `watermelon.html`. Copies currently live in `audio/`.
+Place `watermelon.png` and `BG.jpg` next to `watermelon.html`.
 
 ## Play
 
