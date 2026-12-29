@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 16px;
+  background: url("BG.jpg") center / cover no-repeat;
+}
+
+.top-bar {
+  position: relative;
+  height: 10vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.target-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  font-size: 48px;
+  color: #1a3d1a;
+  -webkit-text-stroke: 4px white;
+  paint-order: stroke fill;
+}
+
+.complete-btn {
+  position: absolute;
+  right: 0;
+  min-width: 140px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+  font-family: sans-serif;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.complete-btn[hidden] {
+  display: none;
+}
+
+body.stage-2 .slot span,
+body.stage-2 .last-tick-label {
+  display: none;
+}
+
+.watermelon-pile {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  padding: 8px 2px;
+}
+
+.pile-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+
+.watermelon {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 1;
+  transition:
+    left 0.4s ease,
+    top 0.4s ease,
+    width 0.4s ease,
+    height 0.4s ease;
+}
+
+.watermelon.no-move {
+  transition: none;
+}
+
+.watermelon.picked {
+  cursor: default;
+}
+
+.watermelon.moving {
+  z-index: 10;
+}
+
+.watermelon.hint {
+  z-index: 3;
+  border-radius: 50%;
+  animation: hint-pulse 0.85s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 5px #ffe14a,
+      0 0 0 8px #1a3d1a,
+      0 0 10px 3px rgb(255 225 74 / 0.85);
+  }
+  50% {
+    box-shadow:
+      0 0 0 11px #ffe14a,
+      0 0 0 15px #1a3d1a,
+      0 0 22px 8px rgb(255 225 74 / 0.95);
+  }
+}
+
+.watermelon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.watermelon-container {
+  display: flex;
+  flex: 0 0 15vh;
+  height: 15vh;
+  align-items: flex-end;
+  width: 100%;
+  padding-inline: 2px;
+  margin-block: 8px;
+  border-bottom: 4px solid red;
+}
+
+.slot {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  color: black;
+  font-family: sans-serif;
+  font-size: 16px;
+}
+
+.slot span {
+  position: absolute;
+  left: 0;
+  bottom: 50%;
+  transform: translate(-50%, -2px);
+  line-height: 1;
+  z-index: 1;
+  -webkit-text-stroke: 4px white;
+  paint-order: stroke fill;
+}
+
+.slot span[hidden] {
+  display: none;
+}
+
+.slot::before,
+.slot:last-child::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 50%;
+  background: red;
+}
+
+.slot::before {
+  left: -2px;
+}
+
+.slot:last-child::after {
+  right: -2px;
+}
+
+.slot .last-tick-label {
+  left: auto;
+  right: 0;
+  transform: translate(50%, -2px);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgb(255 255 255 / 0.28);
+  font-family: sans-serif;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+body:has(.overlay:not([hidden])) .watermelon,
+body:has(.overlay:not([hidden])) .watermelon-pile,
+body:has(.overlay:not([hidden])) .watermelon-container,
+body:has(.overlay:not([hidden])) .top-bar {
+  visibility: hidden;
+}
+
+.overlay p {
+  margin: 0;
+  font-size: 32px;
+  color: #1a3d1a;
+  -webkit-text-stroke: 1px white;
+  paint-order: stroke fill;
+}
+
+.overlay button {
+  min-width: 160px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+h1 {
+  color: #1a3d1a;
+  -webkit-text-stroke: 4px white;
+  paint-order: stroke fill;
+  font-size: 64px;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}

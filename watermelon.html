@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watermelon</title>
+    <link rel="stylesheet" href="watermelon.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="target-num" aria-live="polite"></div>
+      <button type="button" class="complete-btn" hidden>Complete</button>
+    </div>
+    <div class="watermelon-pile"></div>
+    <div class="watermelon-container"></div>
+    <div class="overlay stage-select">
+      <h1>選西瓜</h1>
+      <button type="button" data-stage="1">第 1 級</button>
+      <button type="button" data-stage="2">第 2 級</button>
+    </div>
+    <div class="overlay end-scene" hidden>
+      <p>全部完成</p>
+      <button type="button" class="try-again">Try again</button>
+      <button type="button" class="pick-stage">Pick stage</button>
+    </div>
+    <script src="watermelon.js"></script>
+  </body>
+</html>
