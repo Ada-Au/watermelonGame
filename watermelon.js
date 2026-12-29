@@ -58,7 +58,7 @@ for (let i = 0; i < 20; i++) {
   const watermelon = document.createElement("button");
   watermelon.type = "button";
   watermelon.className = "watermelon";
-  watermelon.setAttribute("aria-label", "Watermelon " + i);
+  watermelon.setAttribute("aria-label", "西瓜 " + i);
   watermelon.innerHTML = `<img src="watermelon.png" alt="" />`;
   document.body.append(watermelon);
 
@@ -255,7 +255,7 @@ function showStageSelect() {
 function showEndScene() {
   locked = true;
   setCompleteVisible(false);
-  targetEl.textContent = "全部完成";
+  targetEl.textContent = "你好叻呀！挑戰成功！";
   hideOverlays();
   endSceneEl.hidden = false;
 }

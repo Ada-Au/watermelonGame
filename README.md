@@ -1,54 +1,54 @@
-# watermelonGame
+# 西瓜遊戲
 
-A browser counting game. Pick watermelons until the count matches a spoken target.
+一個在瀏覽器裡玩的數數遊戲。選西瓜，直到數量與語音提示的目標相符。
 
-## Run
+## 執行
 
-Open `watermelon.html` in a browser. A local server is optional:
+在瀏覽器中開啟 `watermelon.html`。本機伺服器可選：
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8080/watermelon.html`.
+然後前往 `http://localhost:8080/watermelon.html`。
 
-Place `watermelon.png` and `BG.jpg` next to `watermelon.html`.
+把 `watermelon.png` 和 `BG.jpg` 放在 `watermelon.html` 旁邊。
 
-## Play
+## 玩法
 
-1. Choose **第 1 級** or **第 2 級**.
-2. The game shows and speaks a target, for example `選7個西瓜`.
-3. Click watermelons in order. Each pick moves one watermelon onto the number line at the bottom.
-4. After two wrong-order clicks, the next watermelon pulses as a hint.
-5. Finish both rounds in the stage. Then use **Try again** or **Pick stage**.
+1. 選擇 **第 1 級** 或 **第 2 級**。
+2. 遊戲會顯示並讀出目標，例如 `選7個西瓜`。
+3. 依序點選西瓜。每選一個，就會把一個西瓜移到底部的數線上。
+4. 連續兩次點錯順序後，下一個西瓜會閃爍作為提示。
+5. 完成該關卡的兩回合後，可使用 **再試一次** 或 **選擇關卡**。
 
-Each stage uses two random targets from 1 to 20.
+每個關卡會從 1 到 20 隨機抽出兩個目標。
 
-### Stage 1
+### 第 1 級
 
-The number line shows counts. Each pick is spoken. The round ends automatically when the count matches the target.
+數線會顯示數量。每選一個都會讀出數字。數量與目標相符時，回合會自動結束。
 
-### Stage 2
+### 第 2 級
 
-The number line hides its labels. Pick any number of watermelons, then press **Complete**.
+數線會隱藏標籤。可選任意數量的西瓜，然後按下 **完成**。
 
-- **對了** — count matches; next round starts
-- **太多了** — too many; try the same target again
-- **太少了** — too few; try the same target again
+- **對了** — 數量相符；進入下一回合
+- **太多了** — 選太多了；用同一個目標再試
+- **太少了** — 選太少了；用同一個目標再試
 
-## Speech
+## 語音
 
-Prompts and stage 1 counts use the recorded clips in `audio/`. The target is spoken as `選`, then the number from `1-20.mp3`, then `個西瓜`. Allow sound in the browser so the target can be heard before picking starts.
+提示和第 1 級的數數使用 `audio/` 裡的錄音。目標會先讀 `選`，再讀 `1-20.mp3` 裡的數字，然後讀 `個西瓜`。請在瀏覽器中允許聲音，才能在開始選取前聽到目標。
 
-## Files
+## 檔案
 
-| File | Role |
+| 檔案 | 用途 |
 | --- | --- |
-| `watermelon.html` | Page structure and overlays |
-| `watermelon.css` | Layout, number line, and hint animation |
-| `watermelon.js` | Stages, picking, counting, and speech |
-| `watermelon.png` | Watermelon sprite |
-| `BG.jpg` | Background |
-| `audio/1-20.mp3` | Spoken numbers 1 to 20 |
-| `audio/xuan.mp3` | Spoken `選` |
-| `audio/ge-xigua.mp3` | Spoken `個西瓜` |
+| `watermelon.html` | 頁面結構與覆蓋畫面 |
+| `watermelon.css` | 版面、數線與提示動畫 |
+| `watermelon.js` | 關卡、選取、數數與語音 |
+| `watermelon.png` | 西瓜圖示 |
+| `BG.jpg` | 背景 |
+| `audio/1-20.mp3` | 1 到 20 的讀音 |
+| `audio/xuan.mp3` | `選` 的讀音 |
+| `audio/ge-xigua.mp3` | `個西瓜` 的讀音 |
