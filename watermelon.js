@@ -415,11 +415,6 @@ function startRound() {
   window.setTimeout(beginRound, MOVE_MS);
 }
 
-function retryRound() {
-  remaining.push(target);
-  startRound();
-}
-
 function checkRound() {
   if (currentStage === 2) return;
   if (pickedCount() !== target) return;
@@ -438,5 +433,5 @@ function submitCount() {
     return;
   }
   targetEl.textContent = n > target ? "太多了" : "太少了";
-  window.setTimeout(retryRound, FEEDBACK_MS);
+  window.setTimeout(startRound, FEEDBACK_MS);
 }
